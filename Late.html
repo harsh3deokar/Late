@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I am late, sorry ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; font-family: Poppins, sans-serif; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  backdrop-filter: blur(10px);
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+}
+
+#yesBtn {
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+#noBtn {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  margin-left: 15px;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>💖 Appuu 💖</h1>
+  <p>I know I'm late… will you be my Valentine? 🥺</p>
+  <button id="yesBtn">Yes 💕</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const card = document.getElementById("card");
+  const hearts = document.getElementById("hearts");
+
+  // iPhone-safe YES handler
+  function yesClicked() {
+    card.innerHTML = `
+      <h1>🥰 Thank You!</h1>
+      <p>
+        I'm sorry for being late…<br>
+        but my love was always on time 💖<br><br>
+        Happy Propose Day 🌹
+      </p>
+    `;
+    startHearts();
+  }
+
+  yesBtn.addEventListener("click", yesClicked);
+  yesBtn.addEventListener("touchstart", yesClicked);
+
+  // NO button escape
+  noBtn.addEventListener("touchstart", moveNo);
+  noBtn.addEventListener("mouseover", moveNo);
+
+  function moveNo() {
+    noBtn.style.transform =
+      `translate(${Math.random()*120-60}px, ${Math.random()*80-40}px)`;
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = "❤️";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (Math.random()*20 + 15) + "px";
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }, 300);
+  }
+
+});
+</script>
+
+</body>
+</html>
